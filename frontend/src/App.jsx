@@ -1,121 +1,99 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import logo from './assets/Logo.png'
+import heroCandle from './assets/hero-candle.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="website">
+      <div className="announcement-bar">
+        <p>✦ A LITTLE LIGHT GOES A LONG WAY ✦</p>
+      </div>
+      <header className="site-header">
+        <a href="#" className="brand-logo">
+          <img src={logo} alt="CandleLit Logo" />
+        </a>
 
-      <div className="ticks"></div>
+      <nav className="navigation">
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#scent-finder">Discover Your Scent</a>
+        <a href="#gifting">Gifting</a>
+      </nav>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <button className="cart-button">
+        BAG (0)
+      </button>
+    </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+<section className="hero-section">
+  <div className="hero-content">
+    <span className="hero-subtitle">THE ART OF CANDLELIGHT</span>
+
+    <h1>
+      A little light.
+      <br />
+      A lasting feeling.
+    </h1>
+
+    <p>
+      Discover thoughtfully crafted candles that bring warmth,
+      beauty and atmosphere to your everyday moments.
+    </p>
+
+    <div className="hero-buttons">
+      <button className="shop-button">EXPLORE COLLECTION</button>
+      <button className="discover-button">DISCOVER YOUR SCENT</button>
+    </div>
+  </div>
+
+  <div className="hero-visual">
+    <img src={heroCandle} alt="CandleLit signature scented candle" />
+  </div>
+</section>
+
+<section id="scent-finder" className="scent-finder-section">
+  <div className="scent-finder-content">
+    <span className="section-eyebrow">
+      ✦ YOUR SCENT JOURNEY BEGINS HERE ✦
+    </span>
+
+    <h2>
+      Not sure what you love?
+      <br />
+      Let your senses decide.
+    </h2>
+
+    <p>
+      Discover fragrances that reflect your personality,
+      your favourite moments and the atmosphere you love.
+    </p>
+
+    <button className="scent-finder-button">
+      FIND YOUR SIGNATURE SCENT
+      <span> → </span>
+    </button>
+
+    <div className="scent-finder-note">
+      A little quiz. A scent that feels like you.
+    </div>
+  </div>
+
+  <div className="scent-finder-art">
+    <div className="scent-orbit">
+      <span className="scent-moon">☾</span>
+      <span className="scent-star star-one">✦</span>
+      <span className="scent-star star-two">✧</span>
+      <span className="scent-star star-three">✦</span>
+      <div className="scent-circle">
+        <span>YOUR</span>
+        <strong>SCENT</strong>
+        <span>YOUR STORY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
   )
 }
 
