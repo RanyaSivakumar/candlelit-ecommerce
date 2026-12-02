@@ -13,6 +13,7 @@ import Footer from './components/layout/Footer'
 import Shop from './pages/Shop'
 import ScentFinderPage from './pages/ScentFinderPage'
 import Checkout from './pages/Checkout'
+import GiftingPage from './pages/GiftingPage'
 
 import './App.css'
 
@@ -40,6 +41,7 @@ function App() {
         <Route path="/shop" element={<Shop />} />
         <Route path="/scent-finder" element={<ScentFinderPage />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/gifting" element={<GiftingPage />} />
       </Routes>
 
       <Footer />

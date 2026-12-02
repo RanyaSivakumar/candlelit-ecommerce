@@ -2311,3 +2311,614 @@
     padding: 45px 25px;
   }
 }
+
+
+/* =================================
+   CANDLELIT GIFTING PAGE
+================================= */
+
+.gifting-page {
+  background: #F7F2E8;
+  color: #080E1C;
+}
+
+/* Gifting Hero */
+
+.gifting-page-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 75px 8%;
+}
+
+.gifting-page-content > span,
+.gift-section-heading > span,
+.gift-personalisation-section > span {
+  color: #A98235;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.gifting-page-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.gifting-page-content p {
+  color: #77716A;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 470px;
+  margin-bottom: 30px;
+}
+
+.gifting-page-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.gifting-page-button {
+  display: inline-block;
+  padding: 15px 28px;
+  background: #080E1C;
+  color: #C3A052;
+  border: 1px solid #C3A052;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: 0.2s ease;
+}
+
+.gifting-page-button:hover {
+  background: #17233A;
+}
+
+/* Gift Occasions */
+
+.gift-occasion-section {
+  padding: 75px 8%;
+  background: #FFFFFF;
+}
+
+.gift-section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.gift-section-heading h2,
+.gift-personalisation-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.gift-section-heading p,
+.gift-personalisation-section p {
+  color: #77716A;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.gift-occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.gift-occasion-card {
+  padding: 30px 24px;
+  min-height: 170px;
+  border: 1px solid #E5DCCB;
+  background: #F7F2E8;
+  transition: border-color 0.2s ease;
+}
+
+.gift-occasion-card:hover {
+  border-color: #C3A052;
+}
+
+.gift-occasion-card > span {
+  color: #A98235;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.gift-occasion-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin: 18px 0 10px;
+}
+
+.gift-occasion-card p {
+  color: #77716A;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Personalisation */
+
+.gift-personalisation-section {
+  text-align: center;
+  padding: 85px 8%;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.gift-personalisation-section p {
+  margin: 0 auto 28px;
+  max-width: 600px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .gifting-page-hero {
+    gap: 35px;
+    padding: 55px 6%;
+  }
+
+  .gifting-page-content h1 {
+    font-size: 40px;
+  }
+
+  .gifting-page-image img {
+    height: 380px;
+  }
+
+  .gift-occasion-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .gifting-page-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 45px 6%;
+  }
+
+  .gifting-page-content h1 {
+    font-size: 36px;
+  }
+
+  .gifting-page-image img {
+    height: 330px;
+  }
+
+  .gift-occasion-section {
+    padding: 55px 6%;
+  }
+
+  .gift-section-heading h2,
+  .gift-personalisation-section h2 {
+    font-size: 32px;
+  }
+
+  .gift-occasion-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gift-personalisation-section {
+    padding: 60px 6%;
+  }
+}
+
+
+/* =================================
+   CANDLELIT GIFT BUILDER
+================================= */
+
+.gift-builder-section {
+  background: #F7F2E8;
+  padding: 80px 8%;
+}
+
+.gift-builder-section .gift-section-heading {
+  margin-bottom: 55px;
+}
+
+.gift-builder-block {
+  max-width: 1150px;
+  margin: 0 auto 55px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #D9CDBB;
+}
+
+.gift-builder-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.gift-builder-title > span {
+  color: #A98235;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding-top: 5px;
+}
+
+.gift-builder-title h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: #080E1C;
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.gift-builder-title p {
+  color: #77716A;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Candle selection */
+
+.gift-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gift-product-card {
+  display: block;
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E5DCCB;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.gift-product-card:hover,
+.gift-product-card.selected {
+  border-color: #C3A052;
+}
+
+.gift-product-card input {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: 17px;
+  height: 17px;
+  accent-color: #A98235;
+  cursor: pointer;
+}
+
+.gift-product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #EAE1D2;
+}
+
+.gift-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gift-product-card:hover .gift-product-image img {
+  transform: scale(1.04);
+}
+
+.gift-product-image > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: rgba(8, 14, 28, 0.85);
+  color: #C3A052;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.gift-product-card.selected .gift-product-image > span {
+  background: #080E1C;
+}
+
+.gift-product-info {
+  padding: 15px;
+}
+
+.gift-product-info > span {
+  color: #A98235;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gift-product-info h4 {
+  color: #080E1C;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 7px 0;
+}
+
+.gift-product-info p {
+  color: #28232A;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Packaging options */
+
+.gift-packaging-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gift-packaging-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #D9CDBB;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.gift-packaging-card:hover,
+.gift-packaging-card.selected {
+  border-color: #C3A052;
+}
+
+.gift-packaging-card input {
+  margin-top: 5px;
+  accent-color: #A98235;
+  cursor: pointer;
+}
+
+.gift-packaging-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  color: #080E1C;
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.gift-packaging-card p {
+  color: #77716A;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 13px;
+}
+
+.gift-packaging-card strong {
+  color: #A98235;
+  font-size: 13px;
+}
+
+/* Personal message fields */
+
+.gift-personalisation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  background: #FFFFFF;
+  padding: 28px;
+  border: 1px solid #E5DCCB;
+}
+
+.gift-personalisation-form label {
+  color: #28232A;
+  font-size: 13px;
+}
+
+.gift-personalisation-form input,
+.gift-personalisation-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 9px;
+  padding: 13px;
+  border: 1px solid #D9CDBB;
+  background: #FDFBF7;
+  color: #080E1C;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+}
+
+.gift-personalisation-form input:focus,
+.gift-personalisation-form textarea:focus {
+  border-color: #C3A052;
+}
+
+/* Gift summary */
+
+.gift-summary {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #FFFFFF;
+  border: 1px solid #D9CDBB;
+}
+
+.gift-summary > div:first-child > span {
+  color: #A98235;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.gift-summary h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: #080E1C;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 10px 0 5px;
+}
+
+.gift-summary > div:first-child > p {
+  color: #77716A;
+  font-size: 12px;
+}
+
+.gift-summary-prices {
+  max-width: 430px;
+  margin: 25px 0;
+}
+
+.gift-summary-prices > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #E5DCCB;
+  color: #77716A;
+  font-size: 13px;
+}
+
+.gift-summary-prices strong {
+  color: #28232A;
+}
+
+.gift-summary-prices .gift-summary-total {
+  color: #080E1C;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: none;
+  padding-top: 17px;
+}
+
+.gift-summary-total strong {
+  color: #A98235;
+  font-size: 17px;
+}
+
+.gift-add-button {
+  width: 100%;
+  max-width: 430px;
+  padding: 16px;
+  background: #080E1C;
+  color: #C3A052;
+  border: 1px solid #C3A052;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.gift-add-button:hover:not(:disabled) {
+  background: #17233A;
+}
+
+.gift-add-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gift-added-message {
+  max-width: 430px;
+  margin-top: 18px;
+  padding: 15px;
+  background: #F7F2E8;
+  color: #315B43;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gift-added-message a {
+  display: block;
+  margin-top: 6px;
+  color: #A98235;
+  font-weight: 600;
+}
+
+.gift-reset-button {
+  display: block;
+  margin-top: 18px;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  color: #77716A;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Selected occasion */
+
+.gift-occasion-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.gift-occasion-card.selected {
+  background: #EEE5D5;
+  border-color: #C3A052;
+}
+
+.gift-occasion-card small {
+  display: block;
+  margin-top: 15px;
+  color: #A98235;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .gift-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gift-builder-section {
+    padding: 55px 6%;
+  }
+
+  .gift-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gift-product-info {
+    padding: 11px;
+  }
+
+  .gift-product-info h4 {
+    font-size: 17px;
+  }
+
+  .gift-packaging-options,
+  .gift-personalisation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-packaging-card {
+    padding: 18px;
+  }
+
+  .gift-personalisation-form {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .gift-summary {
+    padding: 23px;
+  }
+}

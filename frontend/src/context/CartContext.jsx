@@ -9,12 +9,12 @@ export function CartProvider({ children }) {
   function addToCart(product) {
     setCartItems((currentItems) => {
       const existingItem = currentItems.find(
-        (item) => item.id === product.id
+        (item) => !item.isGiftSet && item.id === product.id
       )
 
       if (existingItem) {
         return currentItems.map((item) =>
-          item.id === product.id
+          item.id === product.id && !item.isGiftSet
             ? { ...item, quantity: item.quantity + 1 }
             : item
         )
@@ -22,6 +22,47 @@ export function CartProvider({ children }) {
 
       return [...currentItems, { ...product, quantity: 1 }]
     })
+  }
+
+  function addGiftSet({
+    occasion,
+    recipientName,
+    message,
+    items,
+    packaging,
+    image,
+  }) {
+    if (!items || items.length === 0) return
+
+    const packagingCost = packaging === 'premium' ? 750 : 0
+
+    const candleSubtotal = items.reduce(
+      (total, item) => total + item.price,
+      0
+    )
+
+    const giftSet = {
+      id: `gift-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      isGiftSet: true,
+      name: 'Personalised Gift Set',
+      category: occasion,
+      notes: items.map((item) => item.name).join(', '),
+      image,
+      price: candleSubtotal,
+      packaging,
+      packagingCost,
+      giftOccasion: occasion,
+      recipientName,
+      giftMessage: message,
+      giftItems: items.map(({ id, name, price }) => ({
+        id,
+        name,
+        price,
+      })),
+      quantity: 1,
+    }
+
+    setCartItems((currentItems) => [...currentItems, giftSet])
   }
 
   function removeFromCart(productId) {
@@ -53,7 +94,8 @@ export function CartProvider({ children }) {
   )
 
   const cartSubtotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) =>
+      total + (item.price + (item.packagingCost || 0)) * item.quantity,
     0
   )
 
@@ -64,6 +106,7 @@ export function CartProvider({ children }) {
         cartCount,
         cartSubtotal,
         addToCart,
+        addGiftSet,
         removeFromCart,
         updateQuantity,
         clearCart,

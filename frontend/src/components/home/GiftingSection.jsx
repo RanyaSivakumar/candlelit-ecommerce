@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import giftImage from '../../assets/candlelit-gift.png'
 
 function GiftingSection() {
@@ -26,10 +27,10 @@ function GiftingSection() {
           <li>✦ Thoughtful gifts for every occasion</li>
         </ul>
 
-        <button type="button" className="gifting-button">
-          EXPLORE GIFTING
-          <span> → </span>
-        </button>
+        <Link to="/gifting" className="gifting-button">
+            EXPLORE GIFTING
+            <span> → </span>
+        </Link>
       </div>
 
       <div className="gifting-visual">
