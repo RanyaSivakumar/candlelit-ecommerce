@@ -1,3 +1,5 @@
+
+import { Link } from 'react-router-dom'
 import heroCandle from '../../assets/hero-candle.png'
 
 function HeroSection() {
@@ -18,8 +20,13 @@ function HeroSection() {
         </p>
 
         <div className="hero-buttons">
-          <button className="shop-button">EXPLORE COLLECTION</button>
-          <button className="discover-button">DISCOVER YOUR SCENT</button>
+          <Link to="/shop" className="shop-button">
+            EXPLORE COLLECTION
+          </Link>
+
+          <Link to="/scent-finder" className="discover-button">
+            DISCOVER YOUR SCENT
+          </Link>
         </div>
       </div>
 

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function ScentFinder() {
   return (
     <section id="scent-finder" className="scent-finder-section">
@@ -17,10 +19,10 @@ function ScentFinder() {
           your favourite moments and the atmosphere you love.
         </p>
 
-        <button className="scent-finder-button">
-          FIND YOUR SIGNATURE SCENT
-          <span> → </span>
-        </button>
+        <Link to="/scent-finder" className="scent-finder-button">
+            FIND YOUR SIGNATURE SCENT
+            <span> → </span>
+        </Link>
 
         <div className="scent-finder-note">
           A little quiz. A scent that feels like you.

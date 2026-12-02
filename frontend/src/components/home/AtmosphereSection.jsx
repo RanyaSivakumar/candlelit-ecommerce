@@ -2,6 +2,7 @@
 import slowEvenings from '../../assets/slow-evenings-candlelit-exact.jpg'
 import freshBeginnings from '../../assets/fresh-beginnings-candlelit-exact.jpg'
 import specialMoments from '../../assets/special-moments-candlelit-exact.jpg'
+import { Link } from 'react-router-dom'
 
 function AtmosphereSection() {
   return (
@@ -19,7 +20,12 @@ function AtmosphereSection() {
         >
           <h3>Slow Evenings</h3>
           <p>For moments of comfort and calm.</p>
-          <span>EXPLORE COLLECTION →</span>
+          <Link
+            to="/shop?atmosphere=slow-evenings"
+            style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+            <span>EXPLORE COLLECTION →</span>
+            </Link>
         </div>
 
         <div
@@ -28,7 +34,12 @@ function AtmosphereSection() {
         >
           <h3>Fresh Beginnings</h3>
           <p>For a breath of freshness and renewal.</p>
-          <span>EXPLORE COLLECTION →</span>
+          <Link
+            to="/shop?atmosphere=fresh-beginnings"
+            style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+            <span>EXPLORE COLLECTION →</span>
+            </Link>
         </div>
 
         <div
@@ -37,7 +48,12 @@ function AtmosphereSection() {
         >
           <h3>Special Moments</h3>
           <p>For memories worth celebrating.</p>
-          <span>EXPLORE COLLECTION →</span>
+          <Link
+            to="/shop?atmosphere=special-moments"
+            style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+            <span>EXPLORE COLLECTION →</span>
+            </Link>
         </div>
       </div>
     </section>

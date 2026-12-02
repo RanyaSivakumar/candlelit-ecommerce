@@ -1,11 +1,13 @@
 
 import { useState } from 'react'
+import { useCart } from '../../context/CartContext'
 import products from '../../data/products'
 import ProductCard from '../common/ProductCard'
 import ProductDetailsModal from '../common/ProductDetailsModal'
 
 function FeaturedFragrances() {
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const { addToCart } = useCart()
 
   function handleViewDetails(product) {
     setSelectedProduct(product)
@@ -25,11 +27,12 @@ function FeaturedFragrances() {
         </div>
 
         <div className="featured-grid">
-          {products.map((product) => (
+          {products.slice(0, 3).map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               onViewDetails={handleViewDetails}
+              onAddToCart={addToCart}
             />
           ))}
         </div>
