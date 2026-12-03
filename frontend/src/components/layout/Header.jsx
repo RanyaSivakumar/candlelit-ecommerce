@@ -24,7 +24,7 @@ function Header() {
           <Link to="/">Home</Link>
           <Link to="/shop">Shop</Link>
           <Link to="/scent-finder">Discover Your Scent</Link>
-          <Link to="/#gifting">Gifting</Link>
+          <Link to="/gifting">Gifting</Link>
         </nav>
 
         <button
