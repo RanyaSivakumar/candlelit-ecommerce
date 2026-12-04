@@ -2922,3 +2922,23 @@
     padding: 23px;
   }
 }
+
+.checkout-error {
+  color: #A33A32;
+  background: #FBEDEC;
+  border: 1px solid #E8C5C1;
+  padding: 12px;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.checkout-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-order-number {
+  color: #A98235 !important;
+  font-weight: 600;
+  margin-top: 18px;
+}
