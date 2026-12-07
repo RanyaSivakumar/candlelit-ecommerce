@@ -1,10 +1,23 @@
+
 const express = require('express')
-const { createOrder } = require('../controllers/orderController')
+
+const {
+  createOrder,
+  getOrders,
+  getOrderById,
+  updateOrderStatus,
+} = require('../controllers/orderController')
+
+const { protectAdmin } = require('../middleware/authMiddleware')
 
 const router = express.Router()
 
-// Create a new order
+// Customer website: submit orders without admin login
 router.post('/', createOrder)
 
-module.exports = router
+// Admin Portal: protected order management
+router.get('/', protectAdmin, getOrders)
+router.get('/:id', protectAdmin, getOrderById)
+router.patch('/:id/status', protectAdmin, updateOrderStatus)
 
+module.exports = router

@@ -27,14 +27,20 @@ function Header() {
           <Link to="/gifting">Gifting</Link>
         </nav>
 
-        <button
-          type="button"
-          className="cart-button"
-          onClick={() => setIsCartOpen(true)}
-          aria-label={`Open shopping bag with ${cartCount} items`}
-        >
-          BAG ({cartCount})
-        </button>
+        <div className="header-actions">
+          <Link to="/admin/login" className="admin-login-button">
+            ADMIN LOGIN
+          </Link>
+
+          <button
+            type="button"
+            className="cart-button"
+            onClick={() => setIsCartOpen(true)}
+            aria-label={`Open shopping bag with ${cartCount} items`}
+          >
+            BAG ({cartCount})
+          </button>
+        </div>
       </header>
 
       <CartDrawer

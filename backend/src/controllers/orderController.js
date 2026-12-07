@@ -1,4 +1,5 @@
 
+const mongoose = require('mongoose')
 const Order = require('../models/Order')
 
 // Create a new customer order
@@ -6,7 +7,6 @@ const createOrder = async (req, res) => {
   try {
     const { customer, items } = req.body
 
-    // Validate request data
     if (!customer || !items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({
         success: false,
@@ -14,13 +14,10 @@ const createOrder = async (req, res) => {
       })
     }
 
-    // Calculate order subtotal
-    // Premium packaging costs LKR 750 per gift set
     const orderItems = items.map((item) => {
       const isGiftSet = item.isGiftSet === true
-      const packaging = isGiftSet && item.packaging === 'premium'
-        ? 'premium'
-        : 'standard'
+      const packaging =
+        isGiftSet && item.packaging === 'premium' ? 'premium' : 'standard'
 
       const packagingCost = packaging === 'premium' ? 750 : 0
 
@@ -44,7 +41,6 @@ const createOrder = async (req, res) => {
       }
     })
 
-    // Reject invalid prices or quantities
     const invalidItem = orderItems.some(
       (item) =>
         !Number.isFinite(item.price) ||
@@ -66,7 +62,6 @@ const createOrder = async (req, res) => {
       0
     )
 
-    // Save order to MongoDB
     const newOrder = await Order.create({
       customer,
       items: orderItems,
@@ -88,4 +83,122 @@ const createOrder = async (req, res) => {
   }
 }
 
-module.exports = { createOrder }
+// Get all customer orders for the Admin Portal
+const getOrders = async (req, res) => {
+  try {
+    const orders = await Order.find()
+      .sort({ createdAt: -1 })
+
+    return res.status(200).json({
+      success: true,
+      count: orders.length,
+      orders,
+    })
+  } catch (error) {
+    console.error('Get orders error:', error.message)
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to retrieve orders.',
+    })
+  }
+}
+
+// Get one order by its MongoDB ID
+const getOrderById = async (req, res) => {
+  try {
+    const { id } = req.params
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid order ID.',
+      })
+    }
+
+    const order = await Order.findById(id)
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: 'Order not found.',
+      })
+    }
+
+    return res.status(200).json({
+      success: true,
+      order,
+    })
+  } catch (error) {
+    console.error('Get order error:', error.message)
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to retrieve the order.',
+    })
+  }
+}
+
+// Update an order status
+const updateOrderStatus = async (req, res) => {
+  try {
+    const { id } = req.params
+    const { status } = req.body
+
+    const allowedStatuses = [
+      'Pending',
+      'Confirmed',
+      'Processing',
+      'Dispatched',
+      'Delivered',
+      'Cancelled',
+    ]
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid order ID.',
+      })
+    }
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid order status.',
+      })
+    }
+
+    const updatedOrder = await Order.findByIdAndUpdate(
+      id,
+      { $set: { status } },
+      { new: true, runValidators: true }
+    )
+
+    if (!updatedOrder) {
+      return res.status(404).json({
+        success: false,
+        message: 'Order not found.',
+      })
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Order status updated successfully.',
+      order: updatedOrder,
+    })
+  } catch (error) {
+    console.error('Update order status error:', error.message)
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to update order status.',
+    })
+  }
+}
+
+module.exports = {
+  createOrder,
+  getOrders,
+  getOrderById,
+  updateOrderStatus,
+}

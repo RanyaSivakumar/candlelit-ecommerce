@@ -1,7 +1,10 @@
 
 const express = require('express')
 const cors = require('cors')
+
 const orderRoutes = require('./routes/orderRoutes')
+const productRoutes = require('./routes/productRoutes')
+const authRoutes = require('./routes/authRoutes')
 
 const app = express()
 
@@ -20,7 +23,13 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-// Order routes
+// Customer orders and Admin order management
 app.use('/api/orders', orderRoutes)
+
+// Customer products and Admin product management
+app.use('/api/products', productRoutes)
+
+// Admin authentication
+app.use('/api/auth', authRoutes)
 
 module.exports = app
