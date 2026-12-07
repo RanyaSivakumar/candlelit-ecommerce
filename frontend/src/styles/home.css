@@ -1,0 +1,582 @@
+/* Homepage sections: hero, scent finder teaser, atmosphere and testimonials. */
+
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 90px 8%;
+  min-height: 550px;
+  background: var(--color-midnight);
+}
+
+  .hero-content {
+  max-width: 550px;
+}
+
+  .hero-subtitle {
+  color: var(--color-antique-gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+  .hero-content h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 68px;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--color-ivory);
+  margin: 25px 0;
+}
+
+  .hero-content p {
+  color: var(--color-champagne);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 460px;
+}
+
+  .hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+  .shop-button,
+  .discover-button {
+  padding: 15px 22px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+  .shop-button {
+  background: var(--color-antique-gold);
+  color: var(--color-midnight);
+  border: 1px solid var(--color-antique-gold);
+}
+
+  .discover-button {
+  background: transparent;
+  color: var(--color-antique-gold);
+  border: 1px solid var(--color-antique-gold);
+}
+
+  .hero-visual {
+  min-height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(195, 160, 82, 0.18),
+    transparent 68%
+  );
+}
+
+  .hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 480px;
+}
+
+  .hero-visual img {
+  width: 115%;
+  max-width: 680px;
+  height: 460px;
+  object-fit: contain;
+  display: block;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 52%,
+    transparent 86%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 52%,
+    transparent 86%
+  );
+}
+
+  .scent-finder-section {
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+  padding: 100px 8%;
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+  .section-eyebrow {
+  color: var(--color-muted-gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+  .scent-finder-content h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 54px;
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 25px 0;
+}
+
+  .scent-finder-content p {
+  color: var(--color-body-gray);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 470px;
+}
+
+  .scent-finder-button {
+  background: var(--color-midnight);
+  color: var(--color-antique-gold);
+  border: 1px solid var(--color-antique-gold);
+  padding: 16px 24px;
+  margin-top: 25px;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+  .scent-finder-button:hover {
+  background: var(--color-antique-gold);
+  color: var(--color-midnight);
+}
+
+  .scent-finder-note {
+  color: var(--color-muted-beige);
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+  .scent-finder-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  .scent-orbit {
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(164, 124, 53, 0.5);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle, #E9DFC9, var(--color-ivory) 70%);
+  box-shadow: 0 0 50px rgba(164, 124, 53, 0.12);
+}
+
+  .scent-circle {
+  width: 205px;
+  height: 205px;
+  border: 1px solid var(--color-soft-gold);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-muted-gold);
+}
+
+  .scent-circle strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--color-midnight);
+  letter-spacing: 3px;
+}
+
+  .scent-circle span {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+  .scent-moon,
+  .scent-star {
+  position: absolute;
+  color: var(--color-muted-gold);
+}
+
+  .scent-moon {
+  top: 22px;
+  right: 48px;
+  font-size: 42px;
+}
+
+  .star-one { top: 55px; left: 45px; font-size: 20px; }
+
+  .star-two { bottom: 55px; right: 35px; font-size: 25px; }
+
+  .star-three { bottom: 35px; left: 55px; font-size: 14px; }
+
+@media (max-width: 768px) {
+  .scent-finder-section {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    text-align: center;
+  }
+
+  .scent-finder-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .scent-finder-content h2 {
+  font-size: 36px;
+}
+
+  .scent-orbit {
+  width: 230px;
+  height: 230px;
+}
+
+  .scent-circle {
+  width: 165px;
+  height: 165px;
+}
+}
+
+  .atmosphere-section {
+  background: var(--color-midnight);
+  padding: 90px 8%;
+  color: var(--color-ivory);
+}
+
+  .atmosphere-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+  .atmosphere-heading span {
+  color: var(--color-antique-gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+  .atmosphere-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 52px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+  .atmosphere-heading p {
+  color: var(--color-champagne);
+  font-size: 14px;
+}
+
+  .atmosphere-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+  .atmosphere-card {
+  min-height: 350px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(195, 160, 82, 0.35);
+  transition: transform 0.4s ease;
+}
+
+  .atmosphere-card:nth-child(1) {
+  background: radial-gradient(ellipse at 50% 25%, #70513C, #25202A 65%, var(--color-midnight));
+}
+
+  .atmosphere-card:nth-child(2) {
+  background: radial-gradient(ellipse at 50% 25%, #66716F, #27343A 65%, var(--color-midnight));
+}
+
+  .atmosphere-card:nth-child(3) {
+  background: radial-gradient(ellipse at 50% 25%, #806447, #38303A 65%, var(--color-midnight));
+}
+
+  .atmosphere-card::before {
+  content: "✦";
+  position: absolute;
+  top: 35px;
+  right: 40px;
+  font-size: 42px;
+  color: var(--color-gold-light);
+  opacity: 0.7;
+}
+
+  .atmosphere-card:nth-child(2)::before {
+  content: "☾";
+}
+
+  .atmosphere-card:nth-child(3)::before {
+  content: "✧";
+}
+
+  .atmosphere-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: var(--color-cream-white);
+}
+
+  .atmosphere-card p {
+  color: var(--color-cream-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+  .atmosphere-card span {
+  color: var(--color-gold-medium);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-top: 18px;
+}
+
+  .atmosphere-card:hover {
+  transform: translateY(-7px);
+}
+
+@media (max-width: 768px) {
+  .atmosphere-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atmosphere-card {
+  min-height: 290px;
+  padding: 25px;
+  background-position: center center;
+}
+
+  .atmosphere-heading h2 {
+    font-size: 42px;
+  }
+}
+
+  .atmosphere-grid .atmosphere-card {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+  .atmosphere-card {
+  background-size: cover;
+  background-position: center 80%;
+  background-repeat: no-repeat;
+  isolation: isolate;
+  position: relative;
+}
+
+  .atmosphere-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    rgba(8, 14, 28, 0.12) 55%,
+    rgba(8, 14, 28, 0.72) 80%,
+    var(--color-midnight) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+  .atmosphere-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+  .atmosphere-card::before {
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding: 55px 7% 35px;
+    min-height: auto;
+    gap: 25px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(44px, 10vw, 58px);
+    line-height: 1.05;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-visual {
+    min-height: 0;
+    width: 100%;
+  }
+
+  .hero-visual img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .atmosphere-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .atmosphere-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .atmosphere-card {
+    min-height: 320px;
+    padding: 24px;
+  }
+
+  .atmosphere-card h3 {
+    font-size: 28px;
+  }
+}
+
+  .testimonials-section {
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+  padding: 90px 8%;
+}
+
+  .testimonials-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+  .testimonials-heading span {
+  color: var(--color-muted-gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+  .testimonials-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 18px 0;
+}
+
+  .testimonials-heading p {
+  color: var(--color-warm-gray);
+  font-size: 14px;
+}
+
+  .testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+  .testimonial-card {
+  background: var(--color-card-cream);
+  border: 1px solid var(--color-card-border);
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+  .testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(8, 14, 28, 0.08);
+}
+
+  .testimonial-stars {
+  color: var(--color-antique-gold);
+  font-size: 17px;
+  letter-spacing: 4px;
+}
+
+  .testimonial-label {
+  color: var(--color-muted-gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 18px;
+}
+
+  .testimonial-card blockquote {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--color-midnight);
+  margin: 18px 0 25px;
+  flex: 1;
+}
+
+  .testimonial-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-warm-gray);
+  font-size: 12px;
+}
+
+  .customer-star {
+  color: var(--color-antique-gold);
+}
+
+@media (max-width: 768px) {
+  .testimonials-section {
+    padding: 65px 7%;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .testimonials-heading h2 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 520px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    min-height: 220px;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 768px) {
+  .testimonial-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px);
+    justify-self: center;
+  }
+}

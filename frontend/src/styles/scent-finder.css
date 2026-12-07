@@ -1,0 +1,173 @@
+/* Dedicated Scent Finder questionnaire and recommendations page. */
+
+.scent-quiz-page {
+  background: var(--color-ivory);
+  padding: 75px 7%;
+  min-height: 70vh;
+}
+
+  .scent-quiz-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 55px;
+}
+
+  .scent-quiz-heading > span,
+  .scent-recommendations-heading > span {
+  color: var(--color-deep-gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+  .scent-quiz-heading h1,
+  .scent-recommendations-heading h2 {
+  color: var(--color-midnight);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+  .scent-quiz-heading p,
+  .scent-recommendations-heading p {
+  color: var(--color-muted-gray);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+  .scent-quiz-form {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+  .scent-question {
+  border: none;
+  border-bottom: 1px solid var(--color-champagne);
+  padding: 28px 0;
+  margin: 0;
+}
+
+  .scent-question legend {
+  color: var(--color-midnight);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+  .scent-question legend span {
+  color: var(--color-deep-gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  margin-right: 15px;
+}
+
+  .scent-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+  .scent-option {
+  cursor: pointer;
+}
+
+  .scent-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+  .scent-option span {
+  display: block;
+  padding: 12px 22px;
+  border: 1px solid var(--color-champagne);
+  background: var(--color-white);
+  color: var(--color-charcoal);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+  .scent-option.selected span {
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+  border-color: var(--color-antique-gold);
+}
+
+  .scent-option span:hover {
+  border-color: var(--color-antique-gold);
+}
+
+  .scent-option input:focus-visible + span {
+  outline: 2px solid var(--color-deep-gold);
+  outline-offset: 3px;
+}
+
+  .scent-quiz-submit {
+  display: block;
+  margin: 40px auto 0;
+  padding: 16px 35px;
+  background: var(--color-midnight);
+  color: var(--color-antique-gold);
+  border: 1px solid var(--color-antique-gold);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+  .scent-quiz-submit:hover:not(:disabled) {
+  background: var(--color-navy-hover);
+}
+
+  .scent-quiz-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+  .scent-recommendations {
+  max-width: 1100px;
+  margin: 90px auto 0;
+}
+
+  .scent-recommendations-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+  .scent-restart-button {
+  display: block;
+  margin: 40px auto 0;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--color-midnight);
+  border: 1px solid var(--color-deep-gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .scent-quiz-page {
+    padding: 50px 6%;
+  }
+
+  .scent-quiz-heading h1,
+  .scent-recommendations-heading h2 {
+    font-size: 34px;
+  }
+
+  .scent-question legend {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .scent-options {
+    gap: 9px;
+  }
+
+  .scent-option span {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+}

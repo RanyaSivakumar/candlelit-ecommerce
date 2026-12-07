@@ -1,10 +1,60 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #F7F2E8;
-  background: #080E1C;
+  /* Brand typography */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Cormorant Garamond', serif;
+
+  /* Core CandleLit palette */
+  --color-midnight: #080E1C;
+  --color-antique-gold: #C3A052;
+  --color-ivory: #F7F2E8;
+  --color-champagne: #D9CDBB;
+  --color-charcoal: #28232A;
+
+  /* Supporting brand colours */
+  --color-deep-gold: #A98235;
+  --color-muted-gold: #A47C35;
+  --color-soft-gold: #B8995A;
+  --color-gold-light: #D5B56F;
+  --color-gold-medium: #D6B36B;
+  --color-cream-white: #FFF8EB;
+  --color-cream-text: #E5DACA;
+  --color-card-cream: #FFFCF6;
+  --color-card-border: #E5D9C3;
+
+  /* Neutral and utility colours */
+  --color-warm-gray: #71695E;
+  --color-muted-gray: #77716A;
+  --color-body-gray: #5F5A52;
+  --color-muted-beige: #938775;
+  --color-image-navy: #101827;
+  --color-image-slate: #354052;
+  --color-light-beige: #EAE1D2;
+  --color-hover-ivory: #EDE4D4;
+  --color-muted-brown: #8A6A45;
+  --color-footer-text: #C9BEAD;
+  --color-footer-muted: #AFA491;
+  --color-navy-hover: #17233A;
+  --color-border-ivory: #E5DCCB;
+  --color-input-ivory: #FDFBF7;
+  --color-white: #FFFFFF;
+  --color-error-bg: #FBEDEC;
+  --color-error: #A33A32;
+  --color-error-border: #E8C5C1;
+
+  /* Decorative gift illustration colours */
+  --color-gift-gold-dark: #B99A69;
+  --color-gift-gold-deep: #78603B;
+  --color-gift-border: #D4B875;
+  --color-gift-lid-light: #D2B77F;
+  --color-gift-lid-dark: #967746;
+  --color-gift-lid-border: #E2C78C;
+  --color-gift-message: #D8BC80;
+
+  font-family: var(--font-body);
+  color: var(--color-ivory);
+  background: var(--color-midnight);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

@@ -1,0 +1,246 @@
+/* Shared site layout: announcement bar, header and footer. */
+
+.website {
+  width: 100%;
+  min-height: 100vh;
+}
+
+  .announcement-bar {
+  background-color: var(--color-antique-gold);
+  color: var(--color-midnight);
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+  .announcement-bar p {
+  margin: 0;
+}
+
+  .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background-color: var(--color-midnight);
+  border-bottom: 1px solid rgba(195, 160, 82, 0.2);
+}
+
+  .brand-logo img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+  .navigation {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+  .navigation a {
+  color: var(--color-ivory);
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+  .navigation a:hover {
+  color: var(--color-antique-gold);
+}
+
+  .cart-button {
+  background: transparent;
+  color: var(--color-antique-gold);
+  border: 1px solid var(--color-antique-gold);
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+  .site-footer {
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+  padding: 65px 8% 20px;
+  border-top: 1px solid rgba(195, 160, 82, 0.35);
+}
+
+  .footer-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 50px;
+}
+
+  .footer-brand img {
+  width: 160px;
+  height: auto;
+  display: block;
+}
+
+  .footer-brand p,
+  .footer-social p {
+  color: var(--color-footer-text);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 240px;
+}
+
+  .footer-links,
+  .footer-social {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+  .footer-links h3,
+  .footer-social h3 {
+  color: var(--color-antique-gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+  .footer-links a,
+  .social-links a {
+  color: var(--color-champagne);
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+  .footer-links a:hover,
+  .social-links a:hover {
+  color: var(--color-antique-gold);
+}
+
+  .social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+  .footer-bottom {
+  border-top: 1px solid rgba(195, 160, 82, 0.25);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: var(--color-footer-muted);
+  font-size: 11px;
+}
+
+  .footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    padding: 32px 6% 16px;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+    padding-bottom: 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-brand img {
+    width: 100px;
+  }
+
+  .footer-brand p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .footer-links,
+  .footer-social {
+    gap: 9px;
+  }
+
+  .footer-links h3,
+  .footer-social h3 {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-bottom: 3px;
+  }
+
+  .footer-links a,
+  .social-links a {
+    font-size: 12px;
+  }
+
+  .footer-social {
+    grid-column: 1 / -1;
+  }
+
+  .footer-social p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .social-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-bottom {
+    padding-top: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 14px 5%;
+    gap: 14px;
+  }
+
+  .brand-logo img {
+    width: 110px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .cart-button {
+    margin-left: auto;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+}
