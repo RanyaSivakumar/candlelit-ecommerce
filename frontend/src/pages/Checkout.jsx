@@ -3,6 +3,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function Checkout() {
   const {
     cartItems,
@@ -15,6 +18,7 @@ function Checkout() {
   const [errorMessage, setErrorMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [orderNumber, setOrderNumber] = useState('')
+  const [orderSubtotal, setOrderSubtotal] = useState(0)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -33,7 +37,7 @@ function Checkout() {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -46,15 +50,19 @@ function Checkout() {
 
       const data = await response.json()
 
-      if (!response.ok) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || 'Unable to place your order.')
       }
 
+      // Use the final subtotal calculated by the backend
       setOrderNumber(data.order?._id || '')
+      setOrderSubtotal(Number(data.order?.subtotal || 0))
+
       clearCart()
       setSubmitted(true)
     } catch (error) {
       console.error('Checkout error:', error)
+
       setErrorMessage(
         error.message || 'Something went wrong. Please try again.'
       )
@@ -202,7 +210,7 @@ function Checkout() {
               ))}
 
               <div className="checkout-total">
-                <span>Subtotal</span>
+                <span>Estimated Subtotal</span>
                 <strong>
                   LKR {cartSubtotal.toLocaleString()}
                 </strong>
@@ -245,6 +253,10 @@ function Checkout() {
                 Order Reference: {orderNumber}
               </p>
             )}
+
+            <p className="checkout-confirmed-total">
+              Order Total: LKR {orderSubtotal.toLocaleString()}
+            </p>
 
             <p className="checkout-success-note">
               Our team will review your order and contact you

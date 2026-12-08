@@ -1,0 +1,29 @@
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Local backup files
+*.backup.css
+*.backup.js
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/

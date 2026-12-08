@@ -1,10 +1,12 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import products from '../data/products'
 import ProductCard from '../components/common/ProductCard'
 import ProductDetailsModal from '../components/common/ProductDetailsModal'
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 const atmosphereTitles = {
   'slow-evenings': 'Slow Evenings',
@@ -12,23 +14,13 @@ const atmosphereTitles = {
   'special-moments': 'Special Moments',
 }
 
-const getUniqueValues = (key) =>
-  [...new Set(products.map((product) => product[key]))].sort()
-
-const filterGroups = [
-  { key: 'category', title: 'Category', options: getUniqueValues('category') },
-  { key: 'fragranceFamily', title: 'Fragrance Family', options: getUniqueValues('fragranceFamily') },
-  { key: 'candleType', title: 'Candle Type', options: getUniqueValues('candleType') },
-  { key: 'intensity', title: 'Intensity', options: getUniqueValues('intensity') },
-  { key: 'mood', title: 'Mood', options: getUniqueValues('mood') },
-  { key: 'room', title: 'Room', options: getUniqueValues('room') },
-  { key: 'waxType', title: 'Wax Type', options: getUniqueValues('waxType') },
-]
-
 function Shop() {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [searchParams] = useSearchParams()
-
   const { addToCart } = useCart()
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -46,8 +38,78 @@ function Shop() {
     waxType: [],
   })
 
+  // Fetch active products from MongoDB
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true)
+        setError('')
+
+        const response = await fetch(`${API_BASE_URL}/api/products`)
+        const data = await response.json()
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Unable to load products.')
+        }
+
+        const formattedProducts = data.products.map((product) => ({
+          ...product,
+          id: product.legacyId,
+          price: Number(product.price),
+        }))
+
+        setProducts(formattedProducts)
+      } catch (err) {
+        setError(err.message || 'Unable to load the candle collection.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
+
   const selectedAtmosphere = searchParams.get('atmosphere')
   const heading = atmosphereTitles[selectedAtmosphere] || 'Find Your Candle'
+
+  // Generate filter options dynamically from database products
+  const filterGroups = [
+    {
+      key: 'category',
+      title: 'Category',
+    },
+    {
+      key: 'fragranceFamily',
+      title: 'Fragrance Family',
+    },
+    {
+      key: 'candleType',
+      title: 'Candle Type',
+    },
+    {
+      key: 'intensity',
+      title: 'Intensity',
+    },
+    {
+      key: 'mood',
+      title: 'Mood',
+    },
+    {
+      key: 'room',
+      title: 'Room',
+    },
+    {
+      key: 'waxType',
+      title: 'Wax Type',
+    },
+  ].map((group) => ({
+    ...group,
+    options: [
+      ...new Set(
+        products.map((product) => product[group.key])
+      ),
+    ].filter(Boolean).sort(),
+  }))
 
   function handleFilterChange(key, value, checked) {
     setFilters((previousFilters) => ({
@@ -75,6 +137,7 @@ function Shop() {
     })
   }
 
+  // Filter products
   const filteredProducts = products.filter((product) => {
     const matchesAtmosphere =
       !selectedAtmosphere ||
@@ -120,6 +183,7 @@ function Shop() {
     )
   })
 
+  // Sort products
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (sortOrder) {
       case 'price-low':
@@ -145,6 +209,7 @@ function Shop() {
         <div className="featured-heading">
           <span>✦ EXPLORE THE COLLECTION ✦</span>
           <h2>{heading}</h2>
+
           <p>
             {selectedAtmosphere
               ? `Discover candles curated for ${heading.toLowerCase()}.`
@@ -153,9 +218,11 @@ function Shop() {
         </div>
 
         <div className="shop-layout">
+
           <aside className="shop-sidebar">
             <div className="shop-sidebar-heading">
               <h3>FILTER BY</h3>
+
               <button type="button" onClick={clearFilters}>
                 CLEAR ALL
               </button>
@@ -178,6 +245,7 @@ function Shop() {
                         )
                       }
                     />
+
                     <span>{option}</span>
                   </label>
                 ))}
@@ -212,6 +280,7 @@ function Shop() {
           </aside>
 
           <div className="shop-main">
+
             <div className="shop-search">
               <input
                 type="search"
@@ -229,6 +298,7 @@ function Shop() {
 
               <label className="shop-sort">
                 Sort By
+
                 <select
                   value={sortOrder}
                   onChange={(event) => setSortOrder(event.target.value)}
@@ -242,7 +312,15 @@ function Shop() {
               </label>
             </div>
 
-            {sortedProducts.length > 0 ? (
+            {loading ? (
+              <p className="shop-no-results">
+                Loading candle collection...
+              </p>
+            ) : error ? (
+              <p className="shop-no-results">
+                {error}
+              </p>
+            ) : sortedProducts.length > 0 ? (
               <div className="featured-grid">
                 {sortedProducts.map((product) => (
                   <ProductCard
@@ -258,6 +336,7 @@ function Shop() {
                 No candles found. Try changing your search or filters.
               </p>
             )}
+
           </div>
         </div>
       </section>

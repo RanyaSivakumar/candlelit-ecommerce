@@ -1,69 +1,237 @@
 
 const mongoose = require('mongoose')
 const Order = require('../models/Order')
+const Product = require('../models/Product')
 
-// Create a new customer order
+const PREMIUM_PACKAGING_COST = 750
+
+const VALID_GIFT_OCCASIONS = [
+  'Birthday',
+  'Anniversary',
+  'Thank You',
+  'Just Because',
+]
+
+// Create a new customer order using database prices
 const createOrder = async (req, res) => {
   try {
     const { customer, items } = req.body
 
-    if (!customer || !items || !Array.isArray(items) || items.length === 0) {
+    // Validate customer information
+    if (!customer || typeof customer !== 'object') {
       return res.status(400).json({
         success: false,
-        message: 'Customer information and order items are required.',
+        message: 'Customer information is required.',
       })
     }
 
-    const orderItems = items.map((item) => {
-      const isGiftSet = item.isGiftSet === true
-      const packaging =
-        isGiftSet && item.packaging === 'premium' ? 'premium' : 'standard'
+    const normalizedCustomer = {
+      fullName: String(customer.fullName || '').trim(),
+      phone: String(customer.phone || '').trim(),
+      email: String(customer.email || '').trim().toLowerCase(),
+      address: String(customer.address || '').trim(),
+      notes: String(customer.notes || '').trim(),
+    }
 
-      const packagingCost = packaging === 'premium' ? 750 : 0
+    if (
+      !normalizedCustomer.fullName ||
+      !normalizedCustomer.phone ||
+      !normalizedCustomer.email ||
+      !normalizedCustomer.address
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide all required customer details.',
+      })
+    }
+
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedCustomer.email)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid email address.',
+      })
+    }
+
+    // Validate order items
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Your order must contain at least one item.',
+      })
+    }
+
+    // Collect all product IDs from regular products and gift sets
+    const productIds = []
+
+    for (const item of items) {
+      if (!item || typeof item !== 'object') {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid order item.',
+        })
+      }
+
+      const quantity = Number(item.quantity)
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid product quantity.',
+        })
+      }
+
+      if (item.isGiftSet === true) {
+        if (
+          !Array.isArray(item.giftItems) ||
+          item.giftItems.length === 0
+        ) {
+          return res.status(400).json({
+            success: false,
+            message: 'A gift set must contain at least one candle.',
+          })
+        }
+
+        if (!VALID_GIFT_OCCASIONS.includes(item.giftOccasion)) {
+          return res.status(400).json({
+            success: false,
+            message: 'Invalid gift occasion.',
+          })
+        }
+
+        if (!['standard', 'premium'].includes(item.packaging)) {
+          return res.status(400).json({
+            success: false,
+            message: 'Invalid packaging selection.',
+          })
+        }
+
+        for (const candle of item.giftItems) {
+          const productId = Number(candle.id)
+
+          if (!Number.isInteger(productId) || productId < 1) {
+            return res.status(400).json({
+              success: false,
+              message: 'Invalid candle in gift set.',
+            })
+          }
+
+          productIds.push(productId)
+        }
+      } else {
+        const productId = Number(item.id)
+
+        if (!Number.isInteger(productId) || productId < 1) {
+          return res.status(400).json({
+            success: false,
+            message: 'Invalid product ID.',
+          })
+        }
+
+        productIds.push(productId)
+      }
+    }
+
+    // Retrieve authoritative prices and details from MongoDB
+    const uniqueProductIds = [...new Set(productIds)]
+
+    const databaseProducts = await Product.find({
+      legacyId: { $in: uniqueProductIds },
+      isActive: true,
+    }).select('legacyId name category price')
+
+    const productMap = new Map(
+      databaseProducts.map((product) => [
+        product.legacyId,
+        product,
+      ])
+    )
+
+    // Reject missing or inactive products
+    if (productMap.size !== uniqueProductIds.length) {
+      return res.status(400).json({
+        success: false,
+        message: 'One or more selected products are unavailable.',
+      })
+    }
+
+    // Calculate every order item using database prices
+    const orderItems = items.map((item) => {
+      const quantity = Number(item.quantity)
+
+      // Personalised gift set
+      if (item.isGiftSet === true) {
+        const giftCandles = item.giftItems.map((candle) => {
+          const product = productMap.get(Number(candle.id))
+
+          return {
+            productId: product.legacyId,
+            name: product.name,
+            price: product.price,
+          }
+        })
+
+        const candleSubtotal = giftCandles.reduce(
+          (total, candle) => total + candle.price,
+          0
+        )
+
+        const packaging = item.packaging
+
+        const packagingCost =
+          packaging === 'premium'
+            ? PREMIUM_PACKAGING_COST
+            : 0
+
+        return {
+          itemType: 'gift-set',
+          productId: item.id,
+          name: 'Personalised Gift Set',
+          category: item.giftOccasion,
+          price: candleSubtotal,
+          quantity,
+          packaging,
+          packagingCost,
+          giftDetails: {
+            occasion: item.giftOccasion,
+            recipientName: String(
+              item.recipientName || ''
+            ).trim(),
+            message: String(
+              item.giftMessage || ''
+            ).trim(),
+            candles: giftCandles,
+          },
+        }
+      }
+
+      // Regular candle
+      const product = productMap.get(Number(item.id))
 
       return {
-        itemType: isGiftSet ? 'gift-set' : 'product',
-        productId: item.id,
-        name: item.name,
-        category: item.category,
-        price: Number(item.price),
-        quantity: Number(item.quantity),
-        packaging,
-        packagingCost,
-        giftDetails: isGiftSet
-          ? {
-              occasion: item.giftOccasion,
-              recipientName: item.recipientName,
-              message: item.giftMessage,
-              candles: item.giftItems || [],
-            }
-          : undefined,
+        itemType: 'product',
+        productId: product.legacyId,
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        quantity,
+        packaging: 'standard',
+        packagingCost: 0,
       }
     })
 
-    const invalidItem = orderItems.some(
-      (item) =>
-        !Number.isFinite(item.price) ||
-        item.price < 0 ||
-        !Number.isInteger(item.quantity) ||
-        item.quantity < 1
-    )
-
-    if (invalidItem) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid product price or quantity.',
-      })
-    }
-
+    // Calculate authoritative order subtotal
     const subtotal = orderItems.reduce(
       (total, item) =>
-        total + (item.price + item.packagingCost) * item.quantity,
+        total +
+        (item.price + item.packagingCost) * item.quantity,
       0
     )
 
+    // Save the validated order to MongoDB
     const newOrder = await Order.create({
-      customer,
+      customer: normalizedCustomer,
       items: orderItems,
       subtotal,
     })
@@ -76,18 +244,17 @@ const createOrder = async (req, res) => {
   } catch (error) {
     console.error('Order creation error:', error.message)
 
-    return res.status(400).json({
+    return res.status(500).json({
       success: false,
-      message: 'Unable to create your order. Please check your details.',
+      message: 'Unable to process your order. Please try again.',
     })
   }
 }
 
-// Get all customer orders for the Admin Portal
+// Get all customer orders for Admin Portal
 const getOrders = async (req, res) => {
   try {
-    const orders = await Order.find()
-      .sort({ createdAt: -1 })
+    const orders = await Order.find().sort({ createdAt: -1 })
 
     return res.status(200).json({
       success: true,
@@ -104,7 +271,7 @@ const getOrders = async (req, res) => {
   }
 }
 
-// Get one order by its MongoDB ID
+// Get one order by MongoDB ID
 const getOrderById = async (req, res) => {
   try {
     const { id } = req.params
@@ -139,7 +306,7 @@ const getOrderById = async (req, res) => {
   }
 }
 
-// Update an order status
+// Update order status
 const updateOrderStatus = async (req, res) => {
   try {
     const { id } = req.params

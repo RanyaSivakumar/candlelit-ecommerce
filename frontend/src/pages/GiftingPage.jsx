@@ -1,9 +1,11 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import giftImage from '../assets/candlelit-gift.png'
-import products from '../data/products'
 import { useCart } from '../context/CartContext'
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 const occasions = [
   {
@@ -29,12 +31,49 @@ const PREMIUM_PACKAGING_COST = 750
 function GiftingPage() {
   const { addGiftSet } = useCart()
 
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [fetchError, setFetchError] = useState('')
+
   const [selectedOccasion, setSelectedOccasion] = useState('')
   const [selectedProducts, setSelectedProducts] = useState([])
   const [packaging, setPackaging] = useState('standard')
   const [recipientName, setRecipientName] = useState('')
   const [message, setMessage] = useState('')
   const [addedToBag, setAddedToBag] = useState(false)
+
+  // Retrieve active products from MongoDB
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true)
+        setFetchError('')
+
+        const response = await fetch(`${API_BASE_URL}/api/products`)
+        const data = await response.json()
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Unable to load products.')
+        }
+
+        const formattedProducts = data.products.map((product) => ({
+          ...product,
+          id: product.legacyId,
+          price: Number(product.price),
+        }))
+
+        setProducts(formattedProducts)
+      } catch (error) {
+        setFetchError(
+          error.message || 'Unable to load the candle collection.'
+        )
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
 
   function toggleProduct(productId) {
     setSelectedProducts((previous) =>
@@ -143,11 +182,16 @@ function GiftingPage() {
               aria-pressed={selectedOccasion === occasion.name}
             >
               <span>0{index + 1}</span>
-              <h3>{occasion.name === 'Birthday' ? 'Birthdays' :
-                occasion.name === 'Anniversary' ? 'Anniversaries' :
-                occasion.name === 'Thank You' ? 'Thank You' : 'Just Because'}
+
+              <h3>
+                {occasion.name === 'Birthday' ? 'Birthdays' :
+                  occasion.name === 'Anniversary' ? 'Anniversaries' :
+                  occasion.name === 'Thank You' ? 'Thank You' :
+                    'Just Because'}
               </h3>
+
               <p>{occasion.description}</p>
+
               <small>
                 {selectedOccasion === occasion.name
                   ? 'SELECTED ✓'
@@ -180,41 +224,50 @@ function GiftingPage() {
             </div>
           </div>
 
-          <div className="gift-product-grid">
-            {products.map((product) => {
-              const isSelected = selectedProducts.includes(product.id)
+          {loading ? (
+            <p>Loading candle collection...</p>
+          ) : fetchError ? (
+            <p className="checkout-error">{fetchError}</p>
+          ) : products.length === 0 ? (
+            <p>No candles are currently available.</p>
+          ) : (
+            <div className="gift-product-grid">
+              {products.map((product) => {
+                const isSelected = selectedProducts.includes(product.id)
 
-              return (
-                <label
-                  className={`gift-product-card ${
-                    isSelected ? 'selected' : ''
-                  }`}
-                  key={product.id}
-                >
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => toggleProduct(product.id)}
-                  />
+                return (
+                  <label
+                    className={`gift-product-card ${
+                      isSelected ? 'selected' : ''
+                    }`}
+                    key={product.id}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onChange={() => toggleProduct(product.id)}
+                    />
 
-                  <div className="gift-product-image">
-                    {product.image && (
-                      <img src={product.image} alt={product.name} />
-                    )}
-                    <span>
-                      {isSelected ? '✓ SELECTED' : 'ADD TO GIFT'}
-                    </span>
-                  </div>
+                    <div className="gift-product-image">
+                      {product.image && (
+                        <img src={product.image} alt={product.name} />
+                      )}
 
-                  <div className="gift-product-info">
-                    <span>{product.category}</span>
-                    <h4>{product.name}</h4>
-                    <p>LKR {product.price.toLocaleString()}</p>
-                  </div>
-                </label>
-              )
-            })}
-          </div>
+                      <span>
+                        {isSelected ? '✓ SELECTED' : 'ADD TO GIFT'}
+                      </span>
+                    </div>
+
+                    <div className="gift-product-info">
+                      <span>{product.category}</span>
+                      <h4>{product.name}</h4>
+                      <p>LKR {product.price.toLocaleString()}</p>
+                    </div>
+                  </label>
+                )
+              })}
+            </div>
+          )}
         </div>
 
         {/* Packaging Selection */}
@@ -351,7 +404,12 @@ function GiftingPage() {
           <button
             type="button"
             className="gift-add-button"
-            disabled={!selectedOccasion || selectedItems.length === 0}
+            disabled={
+              loading ||
+              Boolean(fetchError) ||
+              !selectedOccasion ||
+              selectedItems.length === 0
+            }
             onClick={handleAddGiftToBag}
           >
             ADD GIFT SET TO BAG →
